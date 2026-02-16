@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FinFlow</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-app">
+    
+    <!-- App Container -->
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <h2 class="app-logo">FinFlow</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">💳</span>
+                    <span class="nav-text">Transactions</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon"><img src="data:image/png;base64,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" alt=""></span>
+                    <span class="nav-text">Wallets</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-text">Investments</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">🎯</span>
+                    <span class="nav-text">Goals</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📄</span>
+                    <span class="nav-text">Reports</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">Settings</span>
+                </a>
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content Area -->
+        <main class="app-main">
+            
+            <!-- Top Header -->
+            <header class="app-header">
+                <div class="header-left">
+                    <h1 class="page-title">Dashboard</h1>
+                    <p class="page-subtitle">Welcome back, Dean! 👋</p>
+                </div>
+                
+                <div class="header-right">
+                    <button class="icon-btn notification-btn">
+                        <span class="notification-icon">🔔</span>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    
+                    <div class="user-profile">
+                        <div class="user-avatar">DI</div>
+                        <div class="user-info">
+                            <span class="user-name">Dean iyobor</span>
+                            <span class="user-email">deaniyobor@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu toggle -->
+                <button class="mobile-sidebar-toggle" id="mobileSidebarToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </header>
+            
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                
+                <!-- Balance Card -->
+                <div class="balance-card">
+                    <div class="balance-header">
+                        <div class="balance-info">
+                            <span class="balance-label">Total Balance</span>
+                            <div class="balance-amount-wrapper">
+                                <span class="wallet-icon">
+                                    <img src="data:image/png;base64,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" alt="">
+                                </span>
+                                <h2 class="balance-amount" id="totalBalance">$45,978.90</h2>
+                            </div>
+                            <span class="balance-change positive">
+                                <span class="change-icon">↗</span>
+                                +12.5% from last month
+                            </span>
+                        </div>
+                        
+                        <div class="balance-actions">
+                            <button class="action-btn send-btn" id="sendMoneyBtn">
+                                <span class="btn-icon">📤</span>
+                                <span class="btn-text">Send</span>
+                            </button>
+                            <button class="action-btn receive-btn" id="receiveMoneyBtn">
+                                <span class="btn-icon">📥</span>
+                                <span class="btn-text">Receive</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Stats -->
+                    <div class="quick-stats">
+                        <div class="stat-item">
+                            <span class="stat-icon">💰</span>
+                            <div class="stat-details">
+                                <span class="stat-label">Income</span>
+                                <span class="stat-value">$8,450.00</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon">💸</span>
+                            <div class="stat-details">
+                                <span class="stat-label">Expenses</span>
+                                <span class="stat-value">$3,234.56</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon">💎</span>
+                            <div class="stat-details">
+                                <span class="stat-label">Savings</span>
+                                <span class="stat-value">$15,678.20</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Two Column Layout -->
+                <div class="dashboard-grid">
+                    
+                    <!-- Left Column: Transactions -->
+                    <div class="dashboard-column">
+                        
+                        <!-- Recent Transactions -->
+                        <div class="card transactions-card">
+                            <div class="card-header">
+                                <h3 class="card-title">Recent Transactions</h3>
+                                <a href="#" class="view-all-link">View all →</a>
+                            </div>
+                            
+                            <div class="transactions-list">
+                                <!-- Transaction 1 -->
+                                <div class="transaction-item">
+                                    <div class="transaction-icon income">
+                                        <span>💼</span>
+                                    </div>
+                                    <div class="transaction-details">
+                                        <span class="transaction-name">Salary Deposit</span>
+                                        <span class="transaction-date">Feb 1, 2026</span>
+                                    </div>
+                                    <span class="transaction-amount positive">+$5,000.00</span>
+                                </div>
+                                
+                                <!-- Transaction 2 -->
+                                <div class="transaction-item">
+                                    <div class="transaction-icon expense">
+                                        <span>🛒</span>
+                                    </div>
+                                    <div class="transaction-details">
+                                        <span class="transaction-name">Amazon Purchase</span>
+                                        <span class="transaction-date">Feb 10, 2026</span>
+                                    </div>
+                                    <span class="transaction-amount negative">-$89.99</span>
+                                </div>
+                                
+                                <!-- Transaction 3 -->
+                                <div class="transaction-item">
+                                    <div class="transaction-icon expense">
+                                        <span>☕</span>
+                                    </div>
+                                    <div class="transaction-details">
+                                        <span class="transaction-name">Starbucks</span>
+                                        <span class="transaction-date">Feb 9, 2026</span>
+                                    </div>
+                                    <span class="transaction-amount negative">-$6.50</span>
+                                </div>
+                                
+                                <!-- Transaction 4 -->
+                                <div class="transaction-item">
+                                    <div class="transaction-icon income">
+                                        <span>💸</span>
+                                    </div>
+                                    <div class="transaction-details">
+                                        <span class="transaction-name">Freelance Payment</span>
+                                        <span class="transaction-date">Feb 8, 2026</span>
+                                    </div>
+                                    <span class="transaction-amount positive">+$1,200.00</span>
+                                </div>
+                                
+                                <!-- Transaction 5 -->
+                                <div class="transaction-item">
+                                    <div class="transaction-icon expense">
+                                        <span>🏠</span>
+                                    </div>
+                                    <div class="transaction-details">
+                                        <span class="transaction-name">Rent Payment</span>
+                                        <span class="transaction-date">Feb 5, 2026</span>
+                                    </div>
+                                    <span class="transaction-amount negative">-$1,500.00</span>
+                                </div>
+                                
+                                <!-- Transaction 6 -->
+                                <div class="transaction-item">
+                                    <div class="transaction-icon expense">
+                                        <span>⚡</span>
+                                    </div>
+                                    <div class="transaction-details">
+                                        <span class="transaction-name">Electricity Bill</span>
+                                        <span class="transaction-date">Feb 3, 2026</span>
+                                    </div>
+                                    <span class="transaction-amount negative">-$125.40</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    
+                    <!-- Right Column: Wallets & Spending -->
+                    <div class="dashboard-column">
+                        
+                        <!-- Wallets Card -->
+                        <div class="card wallets-card">
+                            <div class="card-header">
+                                <h3 class="card-title">My Wallets</h3>
+                                <button class="add-wallet-btn">+ Add</button>
+                            </div>
+                            
+                            <div class="wallets-list">
+                                <!-- Wallet 1 - Main -->
+                                <div class="wallet-item">
+                                    <div class="wallet-icon main-wallet">
+                                        <span>👛</span>
+                                    </div>
+                                    <div class="wallet-details">
+                                        <span class="wallet-name">Main Wallet</span>
+                                        <span class="wallet-type">Primary Account</span>
+                                    </div>
+                                    <span class="wallet-balance">$28,450.30</span>
+                                </div>
+                                
+                                <!-- Wallet 2 - Savings -->
+                                <div class="wallet-item">
+                                    <div class="wallet-icon savings-wallet">
+                                        <span>💰</span>
+                                    </div>
+                                    <div class="wallet-details">
+                                        <span class="wallet-name">Savings</span>
+                                        <span class="wallet-type">High Yield</span>
+                                    </div>
+                                    <span class="wallet-balance">$15,678.20</span>
+                                </div>
+                                
+                                <!-- Wallet 3 - Investment -->
+                                <div class="wallet-item">
+                                    <div class="wallet-icon investment-wallet">
+                                        <span>📈</span>
+                                    </div>
+                                    <div class="wallet-details">
+                                        <span class="wallet-name">Investments</span>
+                                        <span class="wallet-type">Portfolio</span>
+                                    </div>
+                                    <span class="wallet-balance">$1,850.40</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Spending Chart -->
+                        <div class="card spending-card">
+                            <div class="card-header">
+                                <h3 class="card-title">Spending Overview</h3>
+                                <select class="period-select">
+                                    <option>This Month</option>
+                                    <option>Last Month</option>
+                                    <option>This Year</option>
+                                </select>
+                            </div>
+                            
+                            <div class="spending-chart">
+                                <div class="chart-bar-group">
+                                    <div class="chart-bar" style="height: 45%">
+                                        <span class="bar-label">Week 1</span>
+                                    </div>
+                                    <div class="chart-bar" style="height: 70%">
+                                        <span class="bar-label">Week 2</span>
+                                    </div>
+                                    <div class="chart-bar" style="height: 55%">
+                                        <span class="bar-label">Week 3</span>
+                                    </div>
+                                    <div class="chart-bar" style="height: 85%">
+                                        <span class="bar-label">Week 4</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="spending-categories">
+                                <div class="category-item">
+                                    <div class="category-color" style="background: #3B82F6;"></div>
+                                    <span class="category-name">Shopping</span>
+                                    <span class="category-amount">$842</span>
+                                </div>
+                                <div class="category-item">
+                                    <div class="category-color" style="background: #10B981;"></div>
+                                    <span class="category-name">Food</span>
+                                    <span class="category-amount">$567</span>
+                                </div>
+                                <div class="category-item">
+                                    <div class="category-color" style="background: #F59E0B;"></div>
+                                    <span class="category-name">Bills</span>
+                                    <span class="category-amount">$1,245</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    
+                </div>
+                
+            </div>
+            
+        </main>
+        
+    </div>
+    
+    <!-- Send Money Modal -->
+    <div class="modal" id="sendModal">
+        <div class="modal-overlay" id="sendModalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Send Money</h3>
+                <button class="modal-close" id="closeSendModal">×</button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="sendMoneyForm">
+                    <div class="form-group">
+                        <label>Recipient</label>
+                        <input type="text" placeholder="Enter name or email" class="modal-input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <div class="amount-input-wrapper">
+                            <span class="currency-symbol">$</span>
+                            <input type="number" placeholder="0.00" class="modal-input amount-input" step="0.01">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>From Wallet</label>
+                        <select class="modal-input">
+                            <option>Main Wallet - $28,450.30</option>
+                            <option>Savings - $15,678.20</option>
+                            <option>Investments - $1,850.40</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Note (Optional)</label>
+                        <textarea class="modal-input" rows="3" placeholder="Add a note..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full">
+                        Send Money
+                        <span class="btn-icon">→</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Receive Money Modal -->
+    <div class="modal" id="receiveModal">
+        <div class="modal-overlay" id="receiveModalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Receive Money</h3>
+                <button class="modal-close" id="closeReceiveModal">×</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="receive-info">
+                    <p class="receive-description">
+                        Share your wallet address or QR code to receive money
+                    </p>
+                    
+                    <div class="qr-code-placeholder">
+                        <div class="qr-icon">📱</div>
+                        <p>QR Code</p>
+                    </div>
+                    
+                    <div class="wallet-address">
+                        <label>Your Wallet Address</label>
+                        <div class="address-input-wrapper">
+                            <input 
+                                type="text" 
+                                value="0x7a8b9c0d1e2f3g4h5i6j7k8l9m0n" 
+                                readonly 
+                                class="modal-input"
+                                id="walletAddress"
+                            >
+                            <button class="copy-btn" id="copyAddressBtn">
+                                📋 Copy
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="share-options">
+                        <button class="share-btn">
+                            <span>✉️</span>
+                            Email
+                        </button>
+                        <button class="share-btn">
+                            <span>💬</span>
+                            Message
+                        </button>
+                        <button class="share-btn">
+                            <span>🔗</span>
+                            Copy Link
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="dashboard.js"></script>
+</body>
+</html>

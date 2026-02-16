@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinFlow - Modern Finance Simplified</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts: Using distinctive, elegant fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="homepage">
+    <!-- Navigation header -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">FinFlow</a>
+                
+                <div class="nav-links">
+                    <a href="#features">Features</a>
+                    <a href="#dashboard">Dashboard</a>
+                    <a href="">Pricing</a>
+                    <a href="">About</a>
+                </div>
+                
+                <div class="nav-actions">
+                    <a href="login.html" class="btn btn-secondary">Sign in</a>
+                    <a href="login.html" class="btn btn-primary">Get started</a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        Banking reimagined for the 
+                        <span class="gradient-text">digital age</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Experience seamless financial management with real-time insights, 
+                        automated savings, and intelligent spending analytics. Your money, 
+                        your way.
+                    </p>
+                    
+                    <div class="hero-actions">
+                        <a href="login.html" class="btn btn-primary btn-large">
+                            Start free trial
+                            <span class="btn-arrow">→</span>
+                        </a>
+                        <button class="btn btn-outline btn-large" id="watchDemoBtn">
+                            <span class="play-icon">▶</span>
+                            Watch demo
+                        </button>
+                    </div>
+                    
+                    <!-- Social proof -->
+                    <div class="social-proof">
+                        <div class="proof-item">
+                            <span class="proof-number" id="userCounter">0</span>
+                            <span class="proof-label">Active users</span>
+                        </div>
+                        <div class="proof-item">
+                            <span class="proof-number">$2.4B+</span>
+                            <span class="proof-label">Managed</span>
+                        </div>
+                        <div class="proof-item">
+                            <span class="proof-number">4.9★</span>
+                            <span class="proof-label">Rating</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero visual (dashboard preview) -->
+                <div class="hero-visual">
+                    <div class="dashboard-preview">
+                        <div class="preview-card main-card">
+                            <div class="card-header">
+                                <span class="card-label">Total Balance</span>
+                                <span class="card-trend">↗ 12.5%</span>
+                            </div>
+                            <div class="card-amount">$45,678.90</div>
+                            <div class="card-chart">
+                                <div class="chart-bar" style="height: 40%"></div>
+                                <div class="chart-bar" style="height: 65%"></div>
+                                <div class="chart-bar" style="height: 45%"></div>
+                                <div class="chart-bar" style="height: 80%"></div>
+                                <div class="chart-bar" style="height: 95%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="preview-card small-card">
+                            <div class="div">
+                                <img src="data:image/png;base64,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" alt="">
+                            </div>
+                            <div class="card-info">
+                                <span class="card-label">Recent</span>
+                                <span class="card-value">-$234.50</span>
+                            </div>
+                        </div>
+                        
+                        <div class="preview-card small-card">
+                            <div class="invest">
+                                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAO8AAACUCAMAAABMS46JAAAAY1BMVEX///8AAADOzs7t7e22trZ9fX3W1tbf399MTEyWlpavr6/4+Pj8/PyFhYXT09OamprIyMioqKg5OTnl5eUpKSmNjY0WFhZGRkZTU1NAQEBtbW2+vr4yMjJycnJjY2MREREhISFj8+ZPAAAEhUlEQVR4nO2bbZeyLBCAMXzHVFLT1Kz//ysfexUUtryXHoid69Oe3NOZK1BnBkAIAAAAAAAAAAAAAAAAAAAAsJzAjbYXKrohumP5OEXVHErnxn7XHDe6A/ooxbB3eE51rjuoj4G3k2ddPv8MA92BfYYunHQH1DGDTG28j+mJMYyRz87sbaE7OuVE3G1LeV+ntW1OZ86Pvs7RrhF29wvfE/9JZNM97Nec23k/+pZXpt+h0x2kOojH2tYZni65z49P9tzC3Gy+3KnkyeTreLrDVAU+MroNRjjePvAOzCVbHlkbdjanqGD1uWe07kDVQCrGqUQJleg6ju5I1YDPjJKHikbq6+oOVQk+q1ShYCf1bXWHqgTKK+FW6nvQHaoSuMfTGaFY6rvDr77rG+BzKxfh7CTxLVPdsaqg5JwOASKBS2lMq37ha0WvYybV+PfPE9LNLp2tyKEXs7dN8TWXHF/NNvoupu1jZncJSvn5bEW3cpD4XqpgvnLqrSiRKpmu42CUcyOe6I5VBbnM1nFyfkKHukNVQvG2b6Q7VCVg+Q2c8INvSQE8f80+yfjnVa87UEVwFVG/u3MYsoRvBViRXY0kTPM5zB9sxuLAZ9s5dlRHF4KpxGebciRmVpTsGd4R+mxQllU2EqVjlXRs2MaHs7Wp4c7U+Nd0erm+UFuRWz2ZvZMW60d2pM4TpPnRt7SiMmLhs46Zb2+dLr+bYcwc2a5lY9lkvkHcKe/oK2a4I0vyyAVYVBo2qRVVoJgkcrj30N66jQwL0mpo6sNuV4eN133l0K4PGge+X3xZPlVE2Z3qyyL/N5hK3YplkFds/rKvX0VRZGGSxMD53radxLpj+iQCX2t22IgAX/D9JWSTm/PoF/oSP73jB8Uvk8XC68tz36iJ9vcIfQO2wXopfqqO/JN2kj+KR1O68GLf0FlQ0wCvyzhJQKfWpSmL4G/7XoY56nK/wO+NdNF5bM34jb7XYR68SxI2J6M++61JSmetzNKQR9ZaX/kPMS0sJK5Xzy+bsuygzNfZ37+RRGE5v9YY0/9Q53vbyh8c52fPHKNOJin0pYh0gl2kp9akxqVCX59fB75TU92KHOp8W+Ee8K3/Oob/E1W+fYQRXuxJq2PTWpdrffuo80UEo9hiy/vWmMfyk3W+jS/Po4tZ0u2UJval1/j2lwUxglM3XpLNn8wnM8+prPAdxvdKQOXnFjhCQ/LlOSt8KcKubE/7jH5rSLq8YM34UtkRq8V/5gbeuTcU5htPqKmDiz7hu3uzQNaDcl+z0scFan1Pg0m1gQilvgeDCj8JKn1Nqw1EqPPddcYPLpL4JsUmk29nlwyuebWBCNl6SkJIkMnP+M75mp2EL9aPsNv2paAjxbP3vmEqX3ljvaxwvWHZcmRovmVw0dvrg0UXeYP4SF3/VVu8Bb6S80NJkbtRuxjnwZRO+ntwvnkfhnX7Q7afYD+nbIf5bHJtIILzJXjk1exMCC7i287+tjO6NhDxp/df/QEC78HxT/gCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAv+E/dBU6mfd+t3oAAAAASUVORK5CYII=" alt="">
+                            </div>
+                            <div class="card-info">
+                                <span class="card-label">Investments</span>
+                                <span class="card-value">+$1,428</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Decorative background elements -->
+        <div class="hero-bg-decoration"></div>
+    </section>
+    
+    <!-- Features section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Features</span>
+                <h2 class="section-title">Everything you need to manage your finances</h2>
+                <p class="section-subtitle">
+                    Powerful tools designed to give you complete control over your money
+                </p>
+            </div>
+            
+            <div class="features-grid">
+                <!-- Feature card 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                       <img src="data:image/png;base64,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" alt="">
+                    </div>
+                    <h3 class="feature-title">Smart Budgeting</h3>
+                    <p class="feature-description">
+                        AI-powered budgeting that learns from your spending habits and helps 
+                        you save automatically. Set goals and track progress in real-time.
+                    </p>
+                    <a href="#" class="feature-link">
+                        Learn more →
+                    </a>
+                </div>
+                
+                <!-- Feature card 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALEAAACUCAMAAADrljhyAAAAYFBMVEX///8AAABgYGA3Nzf09PTr6+uHh4dSUlKtra1OTk74+Pjv7++8vLxBQUHk5OTd3d1bW1sYGBgICAgdHR0wMDDT09PGxsZqamqYmJgoKCh2dnajo6ONjY1lZWWBgYEPDw9Z+GPpAAAE6UlEQVR4nO2c2WKjIBRA6xI1iKJ1iVFj//8vR4wbAi5JDczMPU+dQPEMBe4FNV9fAOXyxFftsRfkRU9MD6l22Qc2BmKs2mUf9Wj8U6h22cdfbVypdtmBX1jGxI/r2aqN1glrg+ORaSyN77xwS0l0XeU8oW/LXdOFGf/IjA0rVy0nIgukwoah5aLhrAhrabzaxUGmWk9ANfnFVlSWpRmkw8DWcxgXo3Dq9R+FRZR0PaylsN+MxrOEDXlukkQ6Dok2iS9HYyaRJxiHqpzW8SdjLccAD5oWt8DJNe1WlmnmGUaSWtY1ujlVrnES9IVT4Uqc6JsG+Tdp+NDV2UukIa/S8Byg7UUkyOYHat2Uw4KGOV+eC8XeZhufBFWukdJF2K6kylfSlueajGccxa2SS5W+SClTpp1cX3UILsTslcpL92/fc4VbkVtbnBmGSRT7hmOflrMwhzJc1c3DDax4NLZaVZv+0KiMh+E0bvseXlYops11m8D5z58qVc6hN+06GiocYpwvVrFZftQa232XB54KZ9t7TIO0pOkDaYNe7LAuC+Mxxjw+f1SEb7MIl9CefU7B7xuTvpMx2fieRkX3K7fPHtSSB3P4Q08wiTtMsXJawrA71hln3kD6+NyygZpFBtF28WWWByVp1BRF3ZjptFQMq9ucpPlMROEDW2xzMjw0gvDhpTp/OPvY4i67x7gLiYLQEuBzcyQ/N/mLdqMiFBaMJLSLc2GReeI+BeWN8JrdXzy7rhnX1EpWwzkrQ8oc8b6onfa0mEj3IK0T/dNLz2qN1DnjRONSr5yrNbSGL801u3CR8RNgIqiFUf4dKln/zpTn50IzzC4MEldUNpH+7ulnLt/CMVpfyLuyC0Lap2rZhnBL8mvJM9pxNcO4437Ko3yWcDj9Z5IbJAui7DemIMokCwTHbUjcZlPMOdaE0bzvnBW7eudJibuTidkMdLomNsfUxL14b9kIq7WDdwEuDbvTnfQuR3rIq4sI3kj4bS86djHjefvAHldmOh/RnlnAEL2aPOdRvN36ku/u4CLsoQN736RjiKNXlo3weP92uIus1z84KHqio0PDXgm5G7D7+/Dlhm5Hhsal2G5QTlKQkY1QuU6xN3LP98iv8v3kzVb27bmZPbJyduy5cfnCAnEicbm+587K40vR2dxLeRT0Hf18KXdHshfcymAVslzk+ym3+rSBYmrRBCQHMqyPk4g6mai2WuXfMA7fj3TnEQiDn/w8QT3im2vorfznVArZ7o84po44qu9PAQDwn4EmtGgPkRwPiJ4rRzgKBly84xqXsTnuZnBH+Bjbe+0AHM93wg5fns83LDteVSHzvMUU5AnMQYE0yslZnOXwDbBpiOC/tIB9iohPFHymPDreyRf2zhDfwFFjdovDG1+YcvdtY37ggTEYgzEYgzEYgzEYgzEYgzEYgzEYgzEYgzEYgzEYgzEYgzEYgzEYgzEYgzEYgzEYrxgfeCnZfkJY49BegNi3Shu0rLCsz76jVy3rI/Zp4utwwW1h7FodKfv2pcXBviWQ8BUWsI+Q3/kKTPlP+vzQ3XycR7/nprceM135TiBF1BvG+r2wsDWnwfh9wPh8VowR/XZz6bdEKaP0Wy/hM5GkvrWsfQGCGiyqVQtWZfvFd3c/hMmHa3/7t5TCZ0Zg/NuA8fmA8fmA8fn8xcZ/ACrZZe32ZJ5HAAAAAElFTkSuQmCC" alt="">
+                    </div>
+                    <h3 class="feature-title">Bank-Level Security</h3>
+                    <p class="feature-description">
+                        256-bit encryption, biometric authentication, and real-time fraud 
+                        detection keep your money and data completely secure.
+                    </p>
+                    <a href="#" class="feature-link">
+                        Learn more →
+                    </a>
+                </div>
+                
+                <!-- Feature card 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="data:image/png;base64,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" alt="">
+                    </div>
+                    <h3 class="feature-title">Real-Time Analytics</h3>
+                    <p class="feature-description">
+                        Beautiful dashboards with instant insights into your spending patterns, 
+                        income streams, and investment performance.
+                    </p>
+                    <a href="#" class="feature-link">
+                        Learn more →
+                    </a>
+                </div>
+                
+                <!-- Feature card 4 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALkAAACUCAMAAAD4QXiGAAAAaVBMVEX///80NDIxMS8AAAAsLCopKSb39/ddXVzy8vIjIyGhoaFBQT+ZmZgaGhd/f36MjIw5OTe9vb1vb24fHxyGhoZ2dnVNTUyoqKhHR0Xn5+fT09MVFRFXV1fMzMzc3NwLCwu0tLQJCQBmZmX8p6N5AAAE40lEQVR4nO2a2ZaiMBBAmxCUGJYgEtmkkf//yIEQkCzt9Hgaoc/UPf0wiMidIqnKwscHAAAAAAAAAAAAAAAAAAAAAAAAAAAA8N9SHyW1oKuPXZ3zXEAF9eW2taSNa4gXOIhT6vDpEAkwcXF72FpUx6+x84BylHPKKXI0cJUVW6tqtEtxh+aI0Zzq3gPp0d/aVcE/k9kN0dzhzAj3Q31rWYXW9SaIkyOCOfJMxv+N225tu+BwOmczl+iSZVE0H0cTnYPHZ7K7Xvo3DsnYZVGytcm/k6SDuReveIuALuHUpH6pqoiO62U/rfvgfEcKDBl47ivq0ZCCvPNqibHM9ZzGzOxGuhd++ZKua56Yxc9Ux1x++3C9xCOB+Ju5vN+8yLEhaqjfp352c8JUwFCaIkbSCdcs9Gubf7QhMcuIepjW0suPUlk79XJPzKCvbv5RnEyuylEylZObN5YXzvtBlmKOqBH09c2/z2EMOeWM5YyrQTcTd7wj87ISvaAfYjGuNxdMS+3be4p5543mOS79Qh2l946d5rgj89KVbZqLRl17atTDTh1d7ci8m1QxE+Z3opaCe6RY7sf85kjRlMVDdJNT5qkNJuyWbX0/PTSSU6EwK2Wz8EutAHt58GgxuzG/Scs0WjTnIFXbOsIomFT3Yn64hKNbvVQxhmv9I3Flc9+LeSlnluQ0HPlJm9x8WVM1Jtm9mEdjyJ1KVPmsqirnnETmaG2YTOzKvHCn1De08oPbPwDkMctQfnfm8xrLpzCJw6Hx2NdZVjIv2uA5N+syQxNOXmkrPiizPPxigWgd84a74VMqN7CpR3NXxFONL2OavtH8Yr/ZAsQss+VlxcGn+dPM+muzefiD5n5nS2Mq5GpeFz9WEvuO+RiJR8TyA+vEPLPdSo25ZVWqVNc8qzCZdI6WSKwS876EV+Q5VWS080Mcqm7I5ddGnGrcJ+Y/m1tucfScq3mnwrOs6vNWnKNmLVotn/vPsVwhRyzqYobniq9amt9+KpE/twgx9cRkfATjit2uzRcJpI86zvxLjtOUOOKkZZ1pN+bNspEzJ+xTT3ON40CMvApbD93LWDFeJj7GiHLSUtnIXsbnDVfbA12ebI10TtzsJl23Ng+0XE5Oc773A23y72Dv/Fik29i8MRJ2yOKbmOIHtNIDzpf1d2Pzk243DFxcNpxy9foUds3y0m3Nfb09DDCWC3Pt43mtWrKteWCGfIh6PZzTzDFt1Gs3NT9Y0rWg5pyrTwMhfVy/qXn81aAYI6wlRM/YtFjNvEysLB95YVkIkujTfsQa/QZrrYieKLOSL6ZEwbMZlKrunY07rGTeTi//6DA6t9eGE/wEZ3ng6jsWq5nHX0ylUZ3OM+SEH78NN2+xlrm97w3vY83mh3/hbeYlti0J5nkfdKOrvchlpX3/G3ZN0srV68nriEGml/26V3Pkgp6Z5nePHNfj9u13Lq46w576VdtX7z8TJwxiKjfa31/8g2p+j+L5GmrqPf4pISRNxwRQBW8XL2pb7rFjfctS4JG/3+mn0TfdnmLduhjEzRcwVqfQt8ZfUEfh8ccy7Pdpw2HE/W2cxWtrUtu742CDF4p9JArT5+dnVVWy0xFvfk97Cqo8Fuf6jlxV/QXuXVzqddfi99UgAAAAAAAAAAAAAAAAAAAAAAAAAAAA4NfzB7vHX4xWMbB/AAAAAElFTkSuQmCC" alt="">
+                    </div>
+                    <h3 class="feature-title">Instant Transfers</h3>
+                    <p class="feature-description">
+                        Send and receive money instantly with zero fees. Connect with friends, 
+                        family, and businesses worldwide in seconds.
+                    </p>
+                    <a href="#" class="feature-link">
+                        Learn more →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Dashboard mockup section -->
+    <section class="dashboard-section" id="dashboard">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Dashboard</span>
+                <h2 class="section-title">Your financial command center</h2>
+                <p class="section-subtitle">
+                    A comprehensive view of your entire financial life in one place
+                </p>
+            </div>
+            
+            <div class="dashboard-mockup">
+                <!-- Dashboard sidebar -->
+                <div class="dashboard-sidebar">
+                    <div class="sidebar-item active">
+                        <div class="overview">
+                            <img src="data:image/png;base64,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" alt="">
+                        </div>
+                        <span>Overview</span>
+                    </div>
+                    <div class="sidebar-item">
+                        <div class="trans">
+                            <img src="data:image/png;base64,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" alt="">
+                        </div>
+                        <span>Transactions</span>
+                    </div>
+                    <div class="sidebar-item">
+                        <div class="investments">
+                            <img src="data:image/png;base64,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" alt="">
+                        </div>
+                        <span>Investments</span>
+                    </div>
+                    <div class="sidebar-item">
+                        <div class="goals">
+                            <img src="data:image/png;base64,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" alt="">
+                        </div>
+                        <span>Goals</span>
+                    </div>
+                    <div class="sidebar-item">
+                        <div class="settings">
+                            <img src="data:image/png;base64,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" alt="">
+                        </div>
+                        <span>Settings</span>
+                    </div>
+                </div>
+                
+                <!-- Dashboard main content -->
+                <div class="dashboard-main">
+                    <!-- Stats cards -->
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">Total Balance</span>
+                                <span class="stat-change positive">+5.2%</span>
+                            </div>
+                            <div class="stat-value">$45,678.90</div>
+                            <div class="stat-mini-chart">
+                                <div class="mini-bar" style="height: 30%"></div>
+                                <div class="mini-bar" style="height: 60%"></div>
+                                <div class="mini-bar" style="height: 45%"></div>
+                                <div class="mini-bar" style="height: 75%"></div>
+                                <div class="mini-bar" style="height: 90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">Monthly Income</span>
+                                <span class="stat-change positive">+12%</span>
+                            </div>
+                            <div class="stat-value">$8,450.00</div>
+                            <div class="stat-mini-chart">
+                                <div class="mini-bar" style="height: 50%"></div>
+                                <div class="mini-bar" style="height: 70%"></div>
+                                <div class="mini-bar" style="height: 60%"></div>
+                                <div class="mini-bar" style="height: 85%"></div>
+                                <div class="mini-bar" style="height: 95%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">Expenses</span>
+                                <span class="stat-change negative">-3.1%</span>
+                            </div>
+                            <div class="stat-value">$3,234.56</div>
+                            <div class="stat-mini-chart">
+                                <div class="mini-bar" style="height: 80%"></div>
+                                <div class="mini-bar" style="height: 65%"></div>
+                                <div class="mini-bar" style="height: 75%"></div>
+                                <div class="mini-bar" style="height: 50%"></div>
+                                <div class="mini-bar" style="height: 40%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent activity -->
+                    <div class="dashboard-activity">
+                        <h3 class="activity-title">Recent Activity</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <img src="data:image/jpeg;base64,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" alt="">
+                                </div>
+                                <div class="activity-details">
+                                    <span class="activity-name">Amazon Purchase</span>
+                                    <span class="activity-date">Today, 2:34 PM</span>
+                                </div>
+                                <span class="activity-amount negative">-$89.99</span>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <img src="data:image/png;base64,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" alt="">
+                                </div>
+                                <div class="activity-details">
+                                    <span class="activity-name">Salary Deposit</span>
+                                    <span class="activity-date">Jan 1, 9:00 AM</span>
+                                </div>
+                                <span class="activity-amount positive">+$5,000.00</span>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <img src="data:image/png;base64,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" alt="">
+                                </div>
+                                <div class="activity-details">
+                                    <span class="activity-name">Starbucks</span>
+                                    <span class="activity-date">Yesterday, 8:15 AM</span>
+                                </div>
+                                <span class="activity-amount negative">-$6.50</span>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon">📱</div>
+                                <div class="activity-details">
+                                    <span class="activity-name">Phone Bill</span>
+                                    <span class="activity-date">Dec 28, 2024</span>
+                                </div>
+                                <span class="activity-amount negative">-$45.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA section with interactive counter -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to take control of your finances?</h2>
+                <p class="cta-subtitle">
+                    Join thousands of users who trust FinFlow with their financial future
+                </p>
+                
+                <!-- Interactive counter demo -->
+                <div class="counter-demo">
+                    <p class="counter-label">People who signed up today:</p>
+                    <div class="counter-display" id="signupCounter">0</div>
+                    <button class="btn btn-secondary" id="incrementBtn">
+                        I'm interested! ✨
+                    </button>
+                </div>
+                
+                <a href="signup.html" class="btn btn-primary btn-large">
+                    Get started now
+                    <span class="btn-arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Footer brand -->
+                <div class="footer-brand">
+                    <h3 class="logo">FinFlow</h3>
+                    <p class="footer-tagline">
+                        Modern finance, simplified.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">Instagram</a>
+                    </div>
+                </div>
+                
+                <!-- Footer links columns -->
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Product</h4>
+                        <a href="#">Features</a>
+                        <a href="#">Pricing</a>
+                        <a href="#">Security</a>
+                        <a href="#">Roadmap</a>
+                        <a href="#">Updates</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Company</h4>
+                        <a href="#">About us</a>
+                        <a href="#">Careers</a>
+                        <a href="#">Press</a>
+                        <a href="#">Partners</a>
+                        <a href="#">Contact</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Legal</h4>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Cookie Policy</a>
+                        <a href="#">Compliance</a>
+                        <a href="#">Licenses</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Resources</h4>
+                        <a href="#">Blog</a>
+                        <a href="#">Help Center</a>
+                        <a href="#">API Docs</a>
+                        <a href="#">Community</a>
+                        <a href="#">Status</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 FinFlow. All rights reserved.</p>
+                <p>Made with ❤️ for better financial futures</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript for homepage interactions -->
+    <script src="homepage.js"></script>
+</body>
+</html>
